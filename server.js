@@ -157,6 +157,9 @@ router.post('/todos', (req, res) => {
     return res.status(400).json({ success: false, error: 'Task text is required' });
   }
 
+  if (text.trim().length > 200) {
+    return res.status(400).json({ success: false, error: 'Task text is too long' });
+  }
   const todos = loadTodos();
   const newTodo = {
     id: Date.now().toString(),
