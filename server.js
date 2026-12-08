@@ -152,7 +152,7 @@ router.get('/todos/high-priority-count', (req, res) => {
   res.json({ success: true, count: count });
 });
 
-// Get all todos
+router.get('/todos', (req, res) => {
   const todos = loadTodos();
   res.json({ success: true, count: todos.length, data: todos });
 });
