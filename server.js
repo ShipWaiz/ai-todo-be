@@ -123,6 +123,7 @@ router.get('/', (req, res) => {
     message: 'Backend is active and responding on Netlify!',
     endpoints: {
       todos: '/api/todos',
+      highPriorityCount: '/api/todos/high-priority-count',
       health: '/api/health',
       aiBreakdown: 'POST /api/ai/breakdown',
       aiPrioritize: 'POST /api/ai/prioritize',
@@ -145,6 +146,12 @@ router.get('/health', (req, res) => {
 // --- CRUD Routes ---
 
 // Get all todos
+router.get('/todos/high-priority-count', (req, res) => {
+  const todos = loadTodos();
+  const count = todos.filter(t => t.priority === 'high' && !t.completed).length;
+  res.json({ success: true, count: count });
+});
+
 router.get('/todos', (req, res) => {
   const todos = loadTodos();
   res.json({ success: true, count: todos.length, data: todos });
