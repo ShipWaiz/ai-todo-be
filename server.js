@@ -150,6 +150,17 @@ router.get('/todos', (req, res) => {
   res.json({ success: true, count: todos.length, data: todos });
 });
 
+// Get todo statistics (Updated)
+router.get('/todos/stats', (req, res) => {
+  const todos = loadTodos();
+  const stats = {
+    total: todos.length,
+    completed: todos.filter(t => t.completed).length,
+    pending: todos.filter(t => !t.completed).length
+  };
+  res.json({ success: true, data: stats });
+});
+
 // Create new todo
 router.post('/todos', (req, res) => {
   const { text, priority = 'medium', category = 'General', dueDate = null } = req.body;
