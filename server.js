@@ -150,7 +150,7 @@ router.get('/todos', (req, res) => {
   res.json({ success: true, count: todos.length, data: todos });
 });
 
-// Get todo statistics
+// Get todo statistics (Updated)
 router.get('/todos/stats', (req, res) => {
   const todos = loadTodos();
   const stats = {
